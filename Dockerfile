@@ -4,7 +4,7 @@ COPY ./typst ./typst
 COPY ./typst_compile.sh ./typst_compile.sh
 RUN ./typst_compile.sh
 
-FROM peaceiris/mdbook:v0.4.40 AS build
+FROM peaceiris/mdbook:v0.4.40@sha256:e3f3eeb890c0f9e0e665b0a006f0c334906924613513fbc8867bc0de3da490da AS build
 
 WORKDIR /book
 
