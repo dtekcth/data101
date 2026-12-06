@@ -4,7 +4,7 @@ COPY ./typst ./typst
 COPY ./typst_compile.sh ./typst_compile.sh
 RUN ./typst_compile.sh
 
-FROM peaceiris/mdbook:v0.5.0@sha256:f7bfc3c348b7b2f1f570092c2d2c0d32c58e02554f1b961e50a25af73cb7f942 AS build
+FROM peaceiris/mdbook:v0.4.40 AS build
 
 WORKDIR /book
 
@@ -14,5 +14,5 @@ COPY ./book.toml ./
 
 RUN mdbook build --dest-dir ./dest
 
-FROM nginx:1.31-alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae
+FROM nginx:1.31-alpine@sha256:fb4658584bd9a916ffb6f6e365f97c25cfdb2923801f551ea08356e695f14ff7
 COPY --from=build /book/dest /usr/share/nginx/html
