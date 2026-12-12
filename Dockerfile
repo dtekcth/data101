@@ -14,5 +14,5 @@ COPY ./book.toml ./
 
 RUN mdbook build --dest-dir ./dest
 
-FROM nginx:1.31-alpine@sha256:fb4658584bd9a916ffb6f6e365f97c25cfdb2923801f551ea08356e695f14ff7
+FROM nginx:1.31-alpine@sha256:15306c4d74667b1bc983f3683fd35331b2eceb1325c860df6905b568b3a0ebbb
 COPY --from=build /book/dest /usr/share/nginx/html
